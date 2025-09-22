@@ -1,0 +1,34 @@
+{
+  "name": "alucoin-admin-sys",
+  "version": "1.0.0",
+  "description": "Alucoin+ 管理者システム",
+  "main": "admin-server-production.js",
+  "scripts": {
+    "start": "node admin-server-production.js",
+    "dev": "nodemon admin-server-production.js",
+    "start:sqlite": "node admin-server-sqlite.js",
+    "dev:sqlite": "nodemon admin-server-sqlite.js",
+    "db:setup": "node database/setup.js",
+    "db:migrate": "node database/migrate.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "pg": "^8.11.3",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "dotenv": "^16.3.1",
+    "helmet": "^7.1.0",
+    "express-rate-limit": "^7.1.5",
+    "sqlite3": "^5.1.6"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "keywords": ["admin", "management", "alucoin"],
+  "author": "Alucoin+ Team",
+  "license": "MIT",
+  "engines": {
+    "node": ">=16.0.0"
+  }
+}

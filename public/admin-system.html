@@ -1,0 +1,1204 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alucoin+ 管理者システム</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+        }
+
+        .header {
+            background-color: #2c2c2c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .nav-tabs {
+            display: flex;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .nav-tab {
+            flex: 1;
+            padding: 15px 20px;
+            text-align: center;
+            cursor: pointer;
+            background-color: #f8f9fa;
+            border: none;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .nav-tab.active {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .nav-tab:hover {
+            background-color: #e3f2fd;
+        }
+
+        .nav-tab.active:hover {
+            background-color: #1976D2;
+        }
+
+        .tab-content {
+            display: none;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #333;
+            border-bottom: 2px solid #2196F3;
+            padding-bottom: 10px;
+        }
+
+        .notification-item {
+            background-color: #f8f9fa;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .notification-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .notification-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .notification-status {
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .status-new {
+            background-color: #ffeb3b;
+            color: #333;
+        }
+
+        .status-in-progress {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .status-completed {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .notification-details {
+            margin-bottom: 10px;
+        }
+
+        .notification-detail {
+            margin-bottom: 5px;
+            font-size: 14px;
+        }
+
+        .notification-detail strong {
+            color: #333;
+        }
+
+        .notification-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn-primary {
+            background-color: #2196F3;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: #1976D2;
+        }
+
+        .btn-success {
+            background-color: #4caf50;
+            color: white;
+        }
+
+        .btn-success:hover {
+            background-color: #45a049;
+        }
+
+        .btn-danger {
+            background-color: #f44336;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background-color: #da190b;
+        }
+
+        .btn-secondary {
+            background-color: #6c757d;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            background-color: white;
+        }
+
+        .form-textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2196F3;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .empty-state-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 20px;
+            border-radius: 8px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .close {
+            font-size: 24px;
+            cursor: pointer;
+            color: #666;
+        }
+
+        .close:hover {
+            color: #333;
+        }
+
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+            border-left: 4px solid;
+        }
+
+        .alert-success {
+            background-color: #d4edda;
+            border-color: #4caf50;
+            color: #155724;
+        }
+
+        .alert-error {
+            background-color: #f8d7da;
+            border-color: #f44336;
+            color: #721c24;
+        }
+
+        .alert-info {
+            background-color: #d1ecf1;
+            border-color: #2196F3;
+            color: #0c5460;
+        }
+
+        .business-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .business-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .business-info {
+            flex: 1;
+        }
+
+        .business-name {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+
+        .business-code {
+            font-size: 14px;
+            color: #2196F3;
+            font-weight: bold;
+            margin-bottom: 3px;
+        }
+
+        .business-address {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 3px;
+        }
+
+        .business-phone {
+            font-size: 12px;
+            color: #666;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .notification-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Alucoin+ 管理者システム</h1>
+    </div>
+
+    <div class="container">
+        <div class="nav-tabs">
+            <button class="nav-tab active" onclick="showTab('dashboard')">ダッシュボード</button>
+            <button class="nav-tab" onclick="showTab('exchange')">換金申請管理</button>
+            <button class="nav-tab" onclick="showTab('collection')">回収申請管理</button>
+            <button class="nav-tab" onclick="showTab('business')">事業者管理</button>
+            <button class="nav-tab" onclick="showTab('coins')">コイン付与管理</button>
+            <button class="nav-tab" onclick="showTab('settings')">設定</button>
+        </div>
+
+        <!-- ダッシュボード -->
+        <div id="dashboard" class="tab-content active">
+            <h2 class="section-title">ダッシュボード</h2>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalExchangeApplications">0</div>
+                    <div class="stat-label">換金申請総数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalCollectionApplications">0</div>
+                    <div class="stat-label">回収申請総数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalBusinesses">0</div>
+                    <div class="stat-label">登録事業者数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="pendingApplications">0</div>
+                    <div class="stat-label">未処理申請</div>
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>システム情報:</strong> 管理者システムにようこそ。各タブから機能にアクセスできます。
+            </div>
+        </div>
+
+        <!-- 換金申請管理 -->
+        <div id="exchange" class="tab-content">
+            <h2 class="section-title">換金申請管理</h2>
+            
+            <div class="notification-actions" style="margin-bottom: 20px;">
+                <button class="btn btn-primary" onclick="refreshExchangeApplications()">更新</button>
+                <button class="btn btn-danger" onclick="clearExchangeApplications()">全削除</button>
+            </div>
+
+            <div id="exchangeApplicationsList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">📋</div>
+                    <p>換金申請はありません</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 回収申請管理 -->
+        <div id="collection" class="tab-content">
+            <h2 class="section-title">回収申請管理</h2>
+            
+            <div class="notification-actions" style="margin-bottom: 20px;">
+                <button class="btn btn-primary" onclick="refreshCollectionApplications()">更新</button>
+                <button class="btn btn-danger" onclick="clearCollectionApplications()">全削除</button>
+            </div>
+
+            <div id="collectionApplicationsList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">♻️</div>
+                    <p>回収申請はありません</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 事業者管理 -->
+        <div id="business" class="tab-content">
+            <h2 class="section-title">事業者管理</h2>
+            
+            <div class="notification-actions" style="margin-bottom: 20px;">
+                <button class="btn btn-primary" onclick="refreshBusinesses()">更新</button>
+                <button class="btn btn-success" onclick="showAddBusinessModal()">新規事業者追加</button>
+            </div>
+
+            <div id="businessesList">
+                <div class="empty-state">
+                    <div class="empty-state-icon">🏢</div>
+                    <p>登録事業者はありません</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- コイン付与管理 -->
+        <div id="coins" class="tab-content">
+            <h2 class="section-title">コイン付与管理</h2>
+            
+            <div class="form-group">
+                <label class="form-label">ユーザーID</label>
+                <input type="text" class="form-input" id="coinUserId" placeholder="例: OT0000001, SG1234567">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">コイン数量</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input type="number" class="form-input" id="alucoinAmount" placeholder="alucoin数量" min="0">
+                    <input type="number" class="form-input" id="alucoinPlusAmount" placeholder="alucoin+数量" min="0">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">付与理由</label>
+                <input type="text" class="form-input" id="coinReason" placeholder="例: テスト用コイン付与" value="テスト用コイン付与">
+            </div>
+            
+            <button class="btn btn-primary" onclick="addCoinsToUser()">コイン付与実行</button>
+            
+            <div style="margin-top: 30px;">
+                <h3 class="section-title">コイン付与履歴</h3>
+                <div id="coinHistoryList">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">💰</div>
+                        <p>コイン付与履歴はありません</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 設定 -->
+        <div id="settings" class="tab-content">
+            <h2 class="section-title">システム設定</h2>
+            
+            <div class="form-group">
+                <label class="form-label">LINE送信設定</label>
+                <input type="text" class="form-input" id="lineApiKey" placeholder="LINE API Key">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">換金レート設定</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input type="number" class="form-input" id="exchangeRateAlucoin" placeholder="alucoin換金レート" value="50">
+                    <input type="number" class="form-input" id="exchangeRateAlucoinPlus" placeholder="alucoin+換金レート" value="50">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">コイン付与レート設定</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <input type="number" class="form-input" id="coinRateAluminum" placeholder="アルミ缶コイン付与レート" value="10">
+                    <input type="number" class="form-input" id="coinRateElectronics" placeholder="電化製品コイン付与レート" value="10">
+                </div>
+            </div>
+            
+            <button class="btn btn-primary" onclick="saveSettings()">設定保存</button>
+        </div>
+    </div>
+
+    <!-- 事業者追加モーダル -->
+    <div id="addBusinessModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">新規事業者追加</h3>
+                <span class="close" onclick="closeAddBusinessModal()">&times;</span>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">事業所名 *</label>
+                <input type="text" class="form-input" id="businessName" placeholder="例: リットーリサイクル">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">住所 *</label>
+                <textarea class="form-textarea" id="businessAddress" placeholder="例: 滋賀県大津市..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">電話番号 *</label>
+                <input type="tel" class="form-input" id="businessPhone" placeholder="例: 077-554-1234">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">LINE ID *</label>
+                <input type="text" class="form-input" id="businessLineId" placeholder="例: @ritto-recycle">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">担当者名</label>
+                <input type="text" class="form-input" id="businessContact" placeholder="例: 田中太郎">
+            </div>
+            
+            <div class="form-group">
+                <label class="form-label">古物許可番号 *</label>
+                <input type="text" class="form-input" id="businessLicense" placeholder="例: 滋賀県公安委員会許可 第12345678901号">
+            </div>
+            
+            <div class="notification-actions">
+                <button class="btn btn-primary" onclick="addBusiness()">追加</button>
+                <button class="btn btn-secondary" onclick="closeAddBusinessModal()">キャンセル</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 事業者選択モーダル -->
+    <div id="businessSelectionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">事業者選択</h3>
+                <span class="close" onclick="closeBusinessSelectionModal()">&times;</span>
+            </div>
+            
+            <div id="businessList" class="business-list">
+                <!-- 事業者リストがここに動的に追加されます -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // データストレージ（実際の実装ではデータベースを使用）
+        let exchangeApplications = [];
+        let collectionApplications = [];
+        let businesses = [];
+        let users = [];
+        let coinHistory = [];
+        let settings = {
+            lineApiKey: '',
+            exchangeRateAlucoin: 50,
+            exchangeRateAlucoinPlus: 50,
+            coinRateAluminum: 10,
+            coinRateElectronics: 10
+        };
+
+        // タブ切り替え
+        function showTab(tabName) {
+            // すべてのタブを非アクティブにする
+            document.querySelectorAll('.nav-tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            // 選択されたタブをアクティブにする
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+            
+            // データを更新
+            if (tabName === 'exchange') {
+                refreshExchangeApplications();
+            } else if (tabName === 'collection') {
+                refreshCollectionApplications();
+            } else if (tabName === 'business') {
+                refreshBusinesses();
+            } else if (tabName === 'coins') {
+                refreshCoinManagement();
+            } else if (tabName === 'dashboard') {
+                updateDashboard();
+            }
+        }
+
+        // ダッシュボード更新
+        function updateDashboard() {
+            document.getElementById('totalExchangeApplications').textContent = exchangeApplications.length;
+            document.getElementById('totalCollectionApplications').textContent = collectionApplications.length;
+            document.getElementById('totalBusinesses').textContent = businesses.length;
+            
+            const pending = exchangeApplications.filter(app => app.status === 'new_application').length +
+                          collectionApplications.filter(app => app.status === 'new_application').length;
+            document.getElementById('pendingApplications').textContent = pending;
+        }
+
+        // 換金申請管理
+        function refreshExchangeApplications() {
+            const container = document.getElementById('exchangeApplicationsList');
+            
+            if (exchangeApplications.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📋</div>
+                        <p>換金申請はありません</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = exchangeApplications.map((app, index) => `
+                <div class="notification-item">
+                    <div class="notification-header">
+                        <div class="notification-title">換金申請 #${index + 1}</div>
+                        <div class="notification-status status-${app.status === 'new_application' ? 'new' : app.status === 'in_progress' ? 'in-progress' : 'completed'}">
+                            ${app.status === 'new_application' ? '新規申請' : app.status === 'in_progress' ? '申請中' : '完了'}
+                        </div>
+                    </div>
+                    <div class="notification-details">
+                        <div class="notification-detail"><strong>顧客ID:</strong> ${app.customerId}</div>
+                        <div class="notification-detail"><strong>名前:</strong> ${app.name}</div>
+                        <div class="notification-detail"><strong>住所:</strong> ${app.address}</div>
+                        <div class="notification-detail"><strong>電話番号:</strong> ${app.phone}</div>
+                        ${app.alucoinAmount ? `<div class="notification-detail"><strong>alucoin:</strong> ${app.alucoinAmount}</div>` : ''}
+                        ${app.alucoinPlusAmount ? `<div class="notification-detail"><strong>alucoin+:</strong> ${app.alucoinPlusAmount}</div>` : ''}
+                        ${app.businessNumber ? `<div class="notification-detail"><strong>事業者番号:</strong> ${app.businessNumber}</div>` : ''}
+                    </div>
+                    <div class="notification-actions">
+                        ${app.status === 'new_application' ? `
+                            <button class="btn btn-primary" onclick="sendToLine(${index}, 'exchange')">LINE送信</button>
+                            <button class="btn btn-success" onclick="markAsInProgress(${index}, 'exchange')">処理中に変更</button>
+                        ` : ''}
+                        ${app.status === 'in_progress' ? `
+                            <button class="btn btn-success" onclick="markAsCompleted(${index}, 'exchange')">完了</button>
+                        ` : ''}
+                        <button class="btn btn-danger" onclick="deleteApplication(${index}, 'exchange')">削除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 回収申請管理
+        function refreshCollectionApplications() {
+            const container = document.getElementById('collectionApplicationsList');
+            
+            if (collectionApplications.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">♻️</div>
+                        <p>回収申請はありません</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = collectionApplications.map((app, index) => `
+                <div class="notification-item">
+                    <div class="notification-header">
+                        <div class="notification-title">回収申請 #${index + 1}</div>
+                        <div class="notification-status status-${app.status === 'new_application' ? 'new' : app.status === 'in_progress' ? 'in-progress' : 'completed'}">
+                            ${app.status === 'new_application' ? '新規申請' : app.status === 'in_progress' ? '申請中' : '完了'}
+                        </div>
+                    </div>
+                    <div class="notification-details">
+                        <div class="notification-detail"><strong>PointID:</strong> ${app.pointId}</div>
+                        <div class="notification-detail"><strong>名前:</strong> ${app.name}</div>
+                        <div class="notification-detail"><strong>住所:</strong> ${app.address}</div>
+                        <div class="notification-detail"><strong>電話番号:</strong> ${app.phone}</div>
+                        ${app.aluminumWeight ? `<div class="notification-detail"><strong>アルミ缶重量:</strong> ${app.aluminumWeight}kg</div>` : ''}
+                        ${app.electronicsWeight ? `<div class="notification-detail"><strong>電化製品重量:</strong> ${app.electronicsWeight}kg</div>` : ''}
+                        ${app.businessNumber ? `<div class="notification-detail"><strong>事業者番号:</strong> ${app.businessNumber}</div>` : ''}
+                    </div>
+                    <div class="notification-actions">
+                        ${app.status === 'new_application' ? `
+                            <button class="btn btn-primary" onclick="sendToLine(${index}, 'collection')">LINE送信</button>
+                            <button class="btn btn-success" onclick="markAsInProgress(${index}, 'collection')">処理中に変更</button>
+                        ` : ''}
+                        ${app.status === 'in_progress' ? `
+                            <button class="btn btn-success" onclick="markAsCompleted(${index}, 'collection')">完了</button>
+                        ` : ''}
+                        <button class="btn btn-danger" onclick="deleteApplication(${index}, 'collection')">削除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // 事業者管理
+        function refreshBusinesses() {
+            const container = document.getElementById('businessesList');
+            
+            if (businesses.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">🏢</div>
+                        <p>登録事業者はありません</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = businesses.map((business, index) => `
+                <div class="notification-item">
+                    <div class="notification-header">
+                        <div class="notification-title">${business.name}</div>
+                        <div class="notification-status status-completed">${business.code}</div>
+                    </div>
+                    <div class="notification-details">
+                        <div class="notification-detail"><strong>住所:</strong> ${business.address}</div>
+                        <div class="notification-detail"><strong>電話番号:</strong> ${business.phone}</div>
+                        <div class="notification-detail"><strong>LINE ID:</strong> ${business.lineId}</div>
+                        ${business.contactPerson ? `<div class="notification-detail"><strong>担当者:</strong> ${business.contactPerson}</div>` : ''}
+                        <div class="notification-detail"><strong>古物許可番号:</strong> ${business.licenseNumber}</div>
+                    </div>
+                    <div class="notification-actions">
+                        <button class="btn btn-primary" onclick="editBusiness(${index})">編集</button>
+                        <button class="btn btn-danger" onclick="deleteBusiness(${index})">削除</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // LINE送信
+        async function sendToLine(index, type) {
+            const applications = type === 'exchange' ? exchangeApplications : collectionApplications;
+            const application = applications[index];
+            
+            // 事業者選択のモーダルを表示
+            showBusinessSelectionModal(index, type);
+        }
+
+        // 事業者選択モーダルを表示
+        function showBusinessSelectionModal(index, type) {
+            const modal = document.getElementById('businessSelectionModal');
+            modal.style.display = 'block';
+            
+            // モーダルにデータを保存
+            modal.dataset.applicationIndex = index;
+            modal.dataset.applicationType = type;
+            
+            // 事業者リストを更新
+            updateBusinessList();
+        }
+
+        // 事業者選択モーダルを閉じる
+        function closeBusinessSelectionModal() {
+            document.getElementById('businessSelectionModal').style.display = 'none';
+        }
+
+        // 事業者リストを更新
+        function updateBusinessList() {
+            const businessList = document.getElementById('businessList');
+            businessList.innerHTML = '';
+            
+            if (businesses.length === 0) {
+                businessList.innerHTML = '<div class="empty-state"><p>登録された事業者がありません</p></div>';
+                return;
+            }
+            
+            businesses.forEach(business => {
+                const businessItem = document.createElement('div');
+                businessItem.className = 'business-item';
+                businessItem.innerHTML = `
+                    <div class="business-info">
+                        <div class="business-name">${business.name}</div>
+                        <div class="business-code">${business.code}</div>
+                        <div class="business-address">${business.address}</div>
+                        <div class="business-phone">${business.phone}</div>
+                    </div>
+                    <button class="btn btn-primary" onclick="selectBusiness('${business.code}')">選択</button>
+                `;
+                businessList.appendChild(businessItem);
+            });
+        }
+
+        // 事業者を選択してLINE送信
+        async function selectBusiness(businessCode) {
+            const modal = document.getElementById('businessSelectionModal');
+            const index = modal.dataset.applicationIndex;
+            const type = modal.dataset.applicationType;
+            
+            try {
+                const response = await fetch('/api/send-line', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        applicationId: applications[index].id,
+                        type: type,
+                        businessCode: businessCode
+                    })
+                });
+                
+                const result = await response.json();
+                alert(`LINE送信を実行しました。\n事業者: ${result.businessName}\n事業者番号: ${result.businessNumber}`);
+                
+                // モーダルを閉じる
+                closeBusinessSelectionModal();
+                
+                // データを再読み込み
+                loadDataFromAPI();
+                
+            } catch (error) {
+                console.error('LINE送信エラー:', error);
+                alert('LINE送信に失敗しました。');
+            }
+        }
+
+        // ステータス変更
+        function markAsInProgress(index, type) {
+            const applications = type === 'exchange' ? exchangeApplications : collectionApplications;
+            applications[index].status = 'in_progress';
+            applications[index].businessNumber = generateBusinessNumber();
+            
+            if (type === 'exchange') {
+                refreshExchangeApplications();
+            } else {
+                refreshCollectionApplications();
+            }
+            
+            updateDashboard();
+        }
+
+        function markAsCompleted(index, type) {
+            const applications = type === 'exchange' ? exchangeApplications : collectionApplications;
+            applications[index].status = 'completed';
+            
+            if (type === 'exchange') {
+                refreshExchangeApplications();
+            } else {
+                refreshCollectionApplications();
+            }
+            
+            updateDashboard();
+        }
+
+        // 事業者番号生成
+        function generateBusinessNumber() {
+            const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+            const numbers = '0123456789';
+            let result = '';
+            
+            for (let i = 0; i < 2; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            
+            for (let i = 0; i < 2; i++) {
+                result += numbers.charAt(Math.floor(Math.random() * numbers.length));
+            }
+            
+            return result;
+        }
+
+        // 申請削除
+        function deleteApplication(index, type) {
+            if (confirm('この申請を削除しますか？')) {
+                if (type === 'exchange') {
+                    exchangeApplications.splice(index, 1);
+                    refreshExchangeApplications();
+                } else {
+                    collectionApplications.splice(index, 1);
+                    refreshCollectionApplications();
+                }
+                updateDashboard();
+            }
+        }
+
+        // 全削除
+        function clearExchangeApplications() {
+            if (confirm('すべての換金申請を削除しますか？この操作は取り消せません。')) {
+                exchangeApplications = [];
+                refreshExchangeApplications();
+                updateDashboard();
+            }
+        }
+
+        function clearCollectionApplications() {
+            if (confirm('すべての回収申請を削除しますか？この操作は取り消せません。')) {
+                collectionApplications = [];
+                refreshCollectionApplications();
+                updateDashboard();
+            }
+        }
+
+        // 事業者管理
+        function showAddBusinessModal() {
+            document.getElementById('addBusinessModal').style.display = 'block';
+        }
+
+        function closeAddBusinessModal() {
+            document.getElementById('addBusinessModal').style.display = 'none';
+            // フォームをリセット
+            document.getElementById('businessName').value = '';
+            document.getElementById('businessAddress').value = '';
+            document.getElementById('businessPhone').value = '';
+            document.getElementById('businessLineId').value = '';
+            document.getElementById('businessContact').value = '';
+            document.getElementById('businessLicense').value = '';
+        }
+
+        function addBusiness() {
+            const name = document.getElementById('businessName').value;
+            const address = document.getElementById('businessAddress').value;
+            const phone = document.getElementById('businessPhone').value;
+            const lineId = document.getElementById('businessLineId').value;
+            const contact = document.getElementById('businessContact').value;
+            const license = document.getElementById('businessLicense').value;
+            
+            if (!name || !address || !phone || !lineId || !license) {
+                alert('必須項目を入力してください。');
+                return;
+            }
+            
+            const business = {
+                name,
+                address,
+                phone,
+                lineId,
+                contactPerson: contact,
+                licenseNumber: license,
+                code: generateBusinessCode(address)
+            };
+            
+            businesses.push(business);
+            refreshBusinesses();
+            closeAddBusinessModal();
+            updateDashboard();
+            
+            alert('事業者を追加しました。');
+        }
+
+        function generateBusinessCode(address) {
+            // 住所から事業者コードを生成（簡易版）
+            const prefecture = address.includes('滋賀') ? 'SG' : 'OT';
+            const city = address.includes('大津') ? 'OT' : 'OT';
+            const number = String(businesses.length + 1).padStart(2, '0');
+            return `${prefecture}${city}${number}`;
+        }
+
+        function deleteBusiness(index) {
+            if (confirm('この事業者を削除しますか？')) {
+                businesses.splice(index, 1);
+                refreshBusinesses();
+                updateDashboard();
+            }
+        }
+
+        // コイン付与管理
+        async function refreshCoinManagement() {
+            try {
+                // コイン付与履歴を更新
+                refreshCoinHistory();
+                
+            } catch (error) {
+                console.error('コイン付与管理データの取得に失敗:', error);
+            }
+        }
+
+        // コイン付与履歴を更新
+        async function refreshCoinHistory() {
+            try {
+                // 実際の実装ではAPIから履歴を取得
+                const container = document.getElementById('coinHistoryList');
+                
+                if (coinHistory.length === 0) {
+                    container.innerHTML = `
+                        <div class="empty-state">
+                            <div class="empty-state-icon">💰</div>
+                            <p>コイン付与履歴はありません</p>
+                        </div>
+                    `;
+                    return;
+                }
+                
+                container.innerHTML = coinHistory.map(history => `
+                    <div class="notification-item">
+                        <div class="notification-header">
+                            <div class="notification-title">コイン付与 #${history.id}</div>
+                            <div class="notification-status status-completed">完了</div>
+                        </div>
+                        <div class="notification-details">
+                            <div class="notification-detail"><strong>ユーザーID:</strong> ${history.userId}</div>
+                            <div class="notification-detail"><strong>alucoin:</strong> ${history.alucoinAmount}</div>
+                            <div class="notification-detail"><strong>alucoin+:</strong> ${history.alucoinPlusAmount}</div>
+                            <div class="notification-detail"><strong>理由:</strong> ${history.reason}</div>
+                            <div class="notification-detail"><strong>日時:</strong> ${new Date(history.date).toLocaleString('ja-JP')}</div>
+                        </div>
+                    </div>
+                `).join('');
+                
+            } catch (error) {
+                console.error('コイン付与履歴の更新に失敗:', error);
+            }
+        }
+
+        // コイン付与実行
+        async function addCoinsToUser() {
+            const userId = document.getElementById('coinUserId').value.trim();
+            const alucoinAmount = parseInt(document.getElementById('alucoinAmount').value) || 0;
+            const alucoinPlusAmount = parseInt(document.getElementById('alucoinPlusAmount').value) || 0;
+            const reason = document.getElementById('coinReason').value;
+            
+            if (!userId) {
+                alert('ユーザーIDを入力してください。');
+                return;
+            }
+            
+            if (alucoinAmount === 0 && alucoinPlusAmount === 0) {
+                alert('コイン数量を入力してください。');
+                return;
+            }
+            
+            if (!confirm(`ユーザーID: ${userId} に以下のコインを付与しますか？\n\nalucoin: ${alucoinAmount}\nalucoin+: ${alucoinPlusAmount}\n理由: ${reason}`)) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/add-coins', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        userId: userId,
+                        alucoinAmount: alucoinAmount,
+                        alucoinPlusAmount: alucoinPlusAmount,
+                        reason: reason
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    alert(`コイン付与を実行しました。\n\nユーザーID: ${userId}\nalucoin: ${alucoinAmount}\nalucoin+: ${alucoinPlusAmount}\n理由: ${reason}`);
+                    
+                    // フォームをリセット
+                    document.getElementById('coinUserId').value = '';
+                    document.getElementById('alucoinAmount').value = '';
+                    document.getElementById('alucoinPlusAmount').value = '';
+                    
+                    // 履歴を更新
+                    coinHistory.unshift(result.coinHistory);
+                    refreshCoinHistory();
+                    
+                } else {
+                    alert(`エラー: ${result.error}`);
+                }
+                
+            } catch (error) {
+                console.error('コイン付与エラー:', error);
+                alert('コイン付与に失敗しました。');
+            }
+        }
+
+        // 設定保存
+        function saveSettings() {
+            settings.lineApiKey = document.getElementById('lineApiKey').value;
+            settings.exchangeRateAlucoin = parseInt(document.getElementById('exchangeRateAlucoin').value);
+            settings.exchangeRateAlucoinPlus = parseInt(document.getElementById('exchangeRateAlucoinPlus').value);
+            settings.coinRateAluminum = parseInt(document.getElementById('coinRateAluminum').value);
+            settings.coinRateElectronics = parseInt(document.getElementById('coinRateElectronics').value);
+            
+            // 実際の実装ではサーバーに保存
+            alert('設定を保存しました。');
+        }
+
+        // APIからデータを取得
+        async function loadDataFromAPI() {
+            try {
+                const [exchangeResponse, collectionResponse, businessResponse, dashboardResponse] = await Promise.all([
+                    fetch('/api/exchange-applications'),
+                    fetch('/api/collection-applications'),
+                    fetch('/api/businesses'),
+                    fetch('/api/dashboard')
+                ]);
+                
+                exchangeApplications = await exchangeResponse.json();
+                collectionApplications = await collectionResponse.json();
+                businesses = await businessResponse.json();
+                
+                const dashboardData = await dashboardResponse.json();
+                document.getElementById('totalExchangeApplications').textContent = dashboardData.totalExchangeApplications;
+                document.getElementById('totalCollectionApplications').textContent = dashboardData.totalCollectionApplications;
+                document.getElementById('totalBusinesses').textContent = dashboardData.totalBusinesses;
+                document.getElementById('pendingApplications').textContent = dashboardData.pendingApplications;
+                
+                // 各タブのデータを更新
+                refreshExchangeApplications();
+                refreshCollectionApplications();
+                refreshBusinesses();
+                
+            } catch (error) {
+                console.error('データの取得に失敗:', error);
+            }
+        }
+
+        // 初期化
+        document.addEventListener('DOMContentLoaded', function() {
+            loadDataFromAPI();
+            
+            // 設定値をフォームに設定
+            document.getElementById('exchangeRateAlucoin').value = settings.exchangeRateAlucoin;
+            document.getElementById('exchangeRateAlucoinPlus').value = settings.exchangeRateAlucoinPlus;
+            document.getElementById('coinRateAluminum').value = settings.coinRateAluminum;
+            document.getElementById('coinRateElectronics').value = settings.coinRateElectronics;
+            
+            // 5秒ごとにデータを更新
+            setInterval(loadDataFromAPI, 5000);
+        });
+
+        // モーダル外クリックで閉じる
+        window.onclick = function(event) {
+            const addBusinessModal = document.getElementById('addBusinessModal');
+            const businessSelectionModal = document.getElementById('businessSelectionModal');
+            
+            if (event.target === addBusinessModal) {
+                closeAddBusinessModal();
+            }
+            if (event.target === businessSelectionModal) {
+                closeBusinessSelectionModal();
+            }
+        };
+    </script>
+</body>
+</html>
